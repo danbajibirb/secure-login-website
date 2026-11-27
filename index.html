@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Login - Danbajibirb</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.box{background:#1e293b;padding:30px;border-radius:15px;width:90%;max-width:350px}
+h2{text-align:center;color:#22c55e}
+input{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #334155;background:#0f172a;color:white;box-sizing:border-box}
+button{width:100%;padding:12px;background:#22c55e;border:none;border-radius:8px;font-weight:bold}
+p{font-size:13px;color:#94a3b8;text-align:center}
+#msg{color:#f87171;text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Secure Login</h2>
+<p>Protected Against SQL Injection</p>
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login Securely</button>
+<p id="msg"></p>
+<p>By Danbajibirb | Day 3 Project</p>
+</div>
+<script>
+function login(){
+let u=document.getElementById('user').value.trim();
+let p=document.getElementById('pass').value.trim();
+let msg=document.getElementById('msg');
+let bad=["'",'"',";","--","OR","=","DROP","SELECT","<",">"];
+for(let b of bad){ if(u.includes(b)||p.includes(b)){ msg.textContent="Blocked! Suspicious input detected."; return; } }
+if(u===""||p===""){ msg.textContent="Please fill all fields"; return; }
+msg.style.color="#22c55e";
+msg.textContent="Login Successful! Welcome "+u+" - Secure Connection";
+}
+</script>
+</body>
+</html>
